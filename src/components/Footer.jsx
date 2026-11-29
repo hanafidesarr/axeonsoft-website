@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ShoppingBag, Calendar, Store, Share2 } from 'lucide-react';
-import { socialLinks, officialWaLink, officialPhoneDisplay, officialEmail } from '../data/translations';
+import { socialLinks, officialWaLink, officialPhoneDisplay } from '../data/translations';
 import {
   InstagramIcon,
   YoutubeIcon,
@@ -9,7 +9,7 @@ import {
   WhatsAppIcon
 } from './SocialIcons';
 
-export default function Footer({ t }) {
+export default function Footer({ t, lang = 'en' }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -32,7 +32,7 @@ export default function Footer({ t }) {
           
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3">
+            <Link to={`/${lang}`} className="inline-flex items-center gap-3">
               <img 
                 src="/axeonsoft-round-logo.png" 
                 alt="Axeonsoft Logo" 
@@ -78,25 +78,25 @@ export default function Footer({ t }) {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/solutions/website-catalog" className="hover:text-[#fec003] transition-colors flex items-center gap-2">
+                <Link to={`/${lang}/solutions/website-catalog`} className="hover:text-[#fec003] transition-colors flex items-center gap-2">
                   <ShoppingBag className="w-3.5 h-3.5 text-[#fec003]" />
                   <span>{t.nav.catalog}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/solutions/online-booking" className="hover:text-[#fec003] transition-colors flex items-center gap-2">
+                <Link to={`/${lang}/solutions/online-booking`} className="hover:text-[#fec003] transition-colors flex items-center gap-2">
                   <Calendar className="w-3.5 h-3.5 text-blue-400" />
                   <span>{t.nav.booking}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/solutions/ecommerce" className="hover:text-[#fec003] transition-colors flex items-center gap-2">
+                <Link to={`/${lang}/solutions/ecommerce`} className="hover:text-[#fec003] transition-colors flex items-center gap-2">
                   <Store className="w-3.5 h-3.5 text-emerald-400" />
                   <span>{t.nav.ecommerce}</span>
                 </Link>
               </li>
               <li>
-                <Link to="/solutions/social-media" className="hover:text-[#fec003] transition-colors flex items-center gap-2">
+                <Link to={`/${lang}/solutions/social-media`} className="hover:text-[#fec003] transition-colors flex items-center gap-2">
                   <Share2 className="w-3.5 h-3.5 text-purple-400" />
                   <span>{t.nav.socialMedia}</span>
                 </Link>
@@ -111,17 +111,17 @@ export default function Footer({ t }) {
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link to="/" className="hover:text-[#fec003] transition-colors">
+                <Link to={`/${lang}`} className="hover:text-[#fec003] transition-colors">
                   {t.nav.home}
                 </Link>
               </li>
               <li>
-                <Link to="/about-us" className="hover:text-[#fec003] transition-colors">
+                <Link to={`/${lang}/about-us`} className="hover:text-[#fec003] transition-colors">
                   {t.nav.aboutUs}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#fec003] transition-colors">
+                <Link to={`/${lang}/contact`} className="hover:text-[#fec003] transition-colors">
                   {t.nav.contact}
                 </Link>
               </li>

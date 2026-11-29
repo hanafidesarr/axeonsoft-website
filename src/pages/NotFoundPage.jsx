@@ -29,21 +29,21 @@ export default function NotFoundPage({ t, lang }) {
 
         <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
           <Link
-            to="/"
+            to={`/${lang}`}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#fec003] hover:bg-[#ffd033] text-slate-950 font-bold text-xs shadow-lg transition-all"
           >
             <Home className="w-4 h-4" />
             <span>{lang === 'en' ? 'Back to Home' : 'Kembali ke Beranda'}</span>
           </Link>
           <Link
-            to="/solutions/website-catalog"
+            to={`/${lang}/solutions/website-catalog`}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition-all"
           >
             <ShoppingBag className="w-4 h-4 text-[#fec003]" />
             <span>{t.nav.catalog}</span>
           </Link>
           <Link
-            to="/solutions/online-booking"
+            to={`/${lang}/solutions/online-booking`}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition-all"
           >
             <Calendar className="w-4 h-4 text-blue-400" />

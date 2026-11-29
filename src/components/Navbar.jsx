@@ -3,23 +3,29 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { 
   Menu, 
   X, 
-  Globe, 
   ChevronDown,
   ShoppingBag, 
   Calendar, 
   Store, 
   Share2,
-  ArrowRight,
   MessageSquare
 } from 'lucide-react';
-import { officialWaLink, officialPhoneDisplay } from '../data/translations';
+import { officialWaLink } from '../data/translations';
 
-export default function Navbar({ lang, setLang, t }) {
+export default function Navbar({ lang = 'en', onSwitchLang, setLang, t }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsDropdownOpen, setSolutionsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const location = useLocation();
+
+  const handleSwitchLanguage = (target) => {
+    if (onSwitchLang) {
+      onSwitchLang(target);
+    } else if (setLang) {
+      setLang(target);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,28 +55,32 @@ export default function Navbar({ lang, setLang, t }) {
 
   const solutions = [
     {
-      path: '/solutions/website-catalog',
+      path: `/${lang}/solutions/website-catalog`,
+      rawPath: '/solutions/website-catalog',
       label: t.nav.catalog,
       desc: lang === 'en' ? 'Showcase company & product catalog' : 'Tampilkan profil bisnis & produk online',
       icon: ShoppingBag,
-      badge: lang === 'en' ? 'In-House' : 'In-House'
+      badge: 'In-House'
     },
     {
-      path: '/solutions/online-booking',
+      path: `/${lang}/solutions/online-booking`,
+      rawPath: '/solutions/online-booking',
       label: t.nav.booking,
       desc: lang === 'en' ? 'Appointment booking with admin approval' : 'Sistem reservasi & persetujuan admin',
       icon: Calendar,
-      badge: lang === 'en' ? 'In-House' : 'In-House'
+      badge: 'In-House'
     },
     {
-      path: '/solutions/ecommerce',
+      path: `/${lang}/solutions/ecommerce`,
+      rawPath: '/solutions/ecommerce',
       label: t.nav.ecommerce,
       desc: lang === 'en' ? 'Online store powered by Spree Commerce' : 'Toko online berbasis Spree Commerce',
       icon: Store,
       badge: 'Spree Commerce'
     },
     {
-      path: '/solutions/social-media',
+      path: `/${lang}/solutions/social-media`,
+      rawPath: '/solutions/social-media',
       label: t.nav.socialMedia,
       desc: lang === 'en' ? 'Content scheduling powered by Postiz' : 'Penjadwalan konten berbasis Postiz',
       icon: Share2,
@@ -78,13 +88,11 @@ export default function Navbar({ lang, setLang, t }) {
     },
   ];
 
-  const isSolutionsActive = location.pathname.startsWith('/solutions') || 
-                            location.pathname === '/catalog' || 
-                            location.pathname === '/booking';
-
-  const toggleLanguage = () => {
-    setLang(prev => (prev === 'en' ? 'id' : 'en'));
-  };
+  const isSolutionsActive = location.pathname.includes('/solutions') || 
+                            location.pathname.endsWith('/catalog') || 
+                            location.pathname.endsWith('/booking') ||
+                            location.pathname.endsWith('/ecommerce') ||
+                            location.pathname.endsWith('/social-media');
 
   return (
     <header 
@@ -99,7 +107,7 @@ export default function Navbar({ lang, setLang, t }) {
           
           {/* Brand Logo */}
           <Link 
-            to="/" 
+            to={`/${lang}`} 
             className="flex items-center gap-3 group text-left focus:outline-none"
             aria-label="Axeonsoft Home"
           >
@@ -130,7 +138,7 @@ export default function Navbar({ lang, setLang, t }) {
             
             {/* Home Link */}
             <NavLink
-              to="/"
+              to={`/${lang}`}
               end
               className={({ isActive }) => `px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                 isActive
@@ -165,9 +173,7 @@ export default function Navbar({ lang, setLang, t }) {
                   <div className="py-1">
                     {solutions.map((item) => {
                       const Icon = item.icon;
-                      const isActive = location.pathname === item.path || 
-                        (item.path === '/solutions/website-catalog' && location.pathname === '/catalog') ||
-                        (item.path === '/solutions/online-booking' && location.pathname === '/booking');
+                      const isActive = location.pathname === item.path;
 
                       return (
                         <Link
@@ -203,9 +209,9 @@ export default function Navbar({ lang, setLang, t }) {
 
             {/* About Us Link */}
             <NavLink
-              to="/about-us"
+              to={`/${lang}/about-us`}
               className={({ isActive }) => `px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
-                isActive || location.pathname === '/why-us'
+                isActive || location.pathname.endsWith('/why-us')
                   ? 'bg-[#fec003]/20 text-[#fec003] border border-[#fec003]/40 shadow-sm'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
               }`}
@@ -215,7 +221,7 @@ export default function Navbar({ lang, setLang, t }) {
 
             {/* Contact Link */}
             <NavLink
-              to="/contact"
+              to={`/${lang}/contact`}
               className={({ isActive }) => `px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
                 isActive
                   ? 'bg-[#fec003]/20 text-[#fec003] border border-[#fec003]/40 shadow-sm'
@@ -230,15 +236,33 @@ export default function Navbar({ lang, setLang, t }) {
           {/* Right Action Cluster */}
           <div className="hidden lg:flex items-center gap-3">
             
-            {/* Language Switcher */}
-            <button
-              onClick={toggleLanguage}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white hover:border-[#fec003]/50 transition-colors"
-              aria-label="Toggle Language"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#fec003]" />
-              <span className="uppercase">{lang}</span>
-            </button>
+            {/* Language Switcher Buttons */}
+            <div className="flex items-center rounded-full bg-slate-900 border border-slate-700/80 p-0.5 text-[11px] font-bold shadow-inner">
+              <button
+                type="button"
+                onClick={() => handleSwitchLanguage('en')}
+                className={`px-2.5 py-1 rounded-full transition-all duration-150 ${
+                  lang === 'en'
+                    ? 'bg-[#fec003] text-slate-950 shadow-sm font-extrabold'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+                aria-label="Switch to English"
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSwitchLanguage('id')}
+                className={`px-2.5 py-1 rounded-full transition-all duration-150 ${
+                  lang === 'id'
+                    ? 'bg-[#fec003] text-slate-950 shadow-sm font-extrabold'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+                aria-label="Ganti ke Bahasa Indonesia"
+              >
+                ID
+              </button>
+            </div>
 
             {/* Primary Action Button */}
             <a
@@ -253,16 +277,28 @@ export default function Navbar({ lang, setLang, t }) {
 
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu & Language Switcher */}
           <div className="flex items-center gap-2 lg:hidden">
-            <button
-              onClick={toggleLanguage}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-300 uppercase"
-              aria-label="Toggle Language"
-            >
-              <Globe className="w-3 h-3 text-[#fec003]" />
-              <span>{lang}</span>
-            </button>
+            <div className="flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-[11px] font-bold">
+              <button
+                type="button"
+                onClick={() => handleSwitchLanguage('en')}
+                className={`px-2 py-1 rounded-md transition-all ${
+                  lang === 'en' ? 'bg-[#fec003] text-slate-950 font-extrabold' : 'text-slate-400'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSwitchLanguage('id')}
+                className={`px-2 py-1 rounded-md transition-all ${
+                  lang === 'id' ? 'bg-[#fec003] text-slate-950 font-extrabold' : 'text-slate-400'
+                }`}
+              >
+                ID
+              </button>
+            </div>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -281,7 +317,7 @@ export default function Navbar({ lang, setLang, t }) {
         <div className="lg:hidden border-b border-slate-800 bg-[#080c16]/98 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4 animate-in slide-in-from-top-4 duration-200 shadow-2xl">
           <nav className="flex flex-col space-y-1">
             <NavLink
-              to="/"
+              to={`/${lang}`}
               end
               className={({ isActive }) => `px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between ${
                 isActive ? 'bg-[#fec003]/15 text-[#fec003]' : 'text-slate-300 hover:bg-slate-900'
@@ -318,16 +354,16 @@ export default function Navbar({ lang, setLang, t }) {
             </div>
 
             <NavLink
-              to="/about-us"
+              to={`/${lang}/about-us`}
               className={({ isActive }) => `px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between ${
-                isActive || location.pathname === '/why-us' ? 'bg-[#fec003]/15 text-[#fec003]' : 'text-slate-300 hover:bg-slate-900'
+                isActive || location.pathname.endsWith('/why-us') ? 'bg-[#fec003]/15 text-[#fec003]' : 'text-slate-300 hover:bg-slate-900'
               }`}
             >
               <span>{t.nav.aboutUs}</span>
             </NavLink>
 
             <NavLink
-              to="/contact"
+              to={`/${lang}/contact`}
               className={({ isActive }) => `px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between ${
                 isActive ? 'bg-[#fec003]/15 text-[#fec003]' : 'text-slate-300 hover:bg-slate-900'
               }`}

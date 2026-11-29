@@ -133,7 +133,7 @@ export default function AboutUsPage({ t, lang }) {
 
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link
-              to="/games"
+              to={`/${lang}/games`}
               className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors text-center"
             >
               {lang === 'en' ? 'Catbox Studio' : 'Kunjungi Catbox Studio'}

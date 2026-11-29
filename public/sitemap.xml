@@ -1,102 +1,249 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- Homepage -->
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- ==================== ROOT DOMAIN ==================== -->
   <url>
     <loc>https://axeonsoft.com/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/axeonsoft-round-logo.png</image:loc>
+      <image:title>Axeonsoft - Digital Solutions Partner for Growing Businesses</image:title>
+    </image:image>
+  </url>
+
+  <!-- ==================== HOMEPAGE ==================== -->
+  <url>
+    <loc>https://axeonsoft.com/en</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/axeonsoft-round-logo.png</image:loc>
+      <image:title>Axeonsoft - Digital Solutions Partner for Growing Businesses</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://axeonsoft.com/id</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/axeonsoft-round-logo.png</image:loc>
+      <image:title>Axeonsoft - Mitra Solusi Digital Bisnis &amp; UMKM</image:title>
+    </image:image>
   </url>
 
-  <!-- Core Solution 1: Website Catalog -->
+  <!-- ==================== CORE SOLUTION 1: WEBSITE CATALOG ==================== -->
   <url>
-    <loc>https://axeonsoft.com/solutions/website-catalog</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://axeonsoft.com/en/solutions/website-catalog</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/solutions/website-catalog" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/solutions/website-catalog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/solutions/website-catalog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/website-catalog" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/website-catalog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/website-catalog" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/product-smart-pos.jpg</image:loc>
+      <image:title>Website Catalog - Smart POS Terminal Showcase</image:title>
+    </image:image>
   </url>
-
-  <!-- Core Solution 2: Online Booking -->
   <url>
-    <loc>https://axeonsoft.com/solutions/online-booking</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://axeonsoft.com/id/solutions/website-catalog</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/solutions/online-booking" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/solutions/online-booking" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/solutions/online-booking" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/website-catalog" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/website-catalog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/website-catalog" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/product-smart-pos.jpg</image:loc>
+      <image:title>Jasa Website Katalog Produk - Showcase Smart POS Terminal</image:title>
+    </image:image>
   </url>
 
-  <!-- Core Solution 3: Ecommerce -->
+  <!-- ==================== CORE SOLUTION 2: ONLINE BOOKING ==================== -->
   <url>
-    <loc>https://axeonsoft.com/solutions/ecommerce</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://axeonsoft.com/en/solutions/online-booking</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/solutions/ecommerce" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/solutions/ecommerce" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/solutions/ecommerce" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/online-booking" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/online-booking" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/online-booking" />
   </url>
-
-  <!-- Core Solution 4: Social Media Management -->
   <url>
-    <loc>https://axeonsoft.com/solutions/social-media</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://axeonsoft.com/id/solutions/online-booking</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/solutions/social-media" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/solutions/social-media" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/solutions/social-media" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/online-booking" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/online-booking" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/online-booking" />
   </url>
 
-  <!-- About Us & Why Axeonsoft -->
+  <!-- ==================== CORE SOLUTION 3: ECOMMERCE ==================== -->
   <url>
-    <loc>https://axeonsoft.com/about-us</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/about-us" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/about-us" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/about-us" />
+    <loc>https://axeonsoft.com/en/solutions/ecommerce</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/ecommerce" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/ecommerce" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/ecommerce" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/product-devops-server.jpg</image:loc>
+      <image:title>Spree Commerce Architecture - Scalable Online Store</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://axeonsoft.com/id/solutions/ecommerce</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/ecommerce" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/ecommerce" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/ecommerce" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/product-devops-server.jpg</image:loc>
+      <image:title>Website Toko Online Spree Commerce - Handal &amp; Skalabel</image:title>
+    </image:image>
   </url>
 
-  <!-- Contact & WhatsApp Consultation -->
+  <!-- ==================== CORE SOLUTION 4: SOCIAL MEDIA MANAGEMENT ==================== -->
   <url>
-    <loc>https://axeonsoft.com/contact</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/contact" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/contact" />
+    <loc>https://axeonsoft.com/en/solutions/social-media</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/social-media" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/social-media" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/social-media" />
+  </url>
+  <url>
+    <loc>https://axeonsoft.com/id/solutions/social-media</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/solutions/social-media" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/solutions/social-media" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/solutions/social-media" />
   </url>
 
-  <!-- High-Converting Landing Pages -->
+  <!-- ==================== ABOUT US ==================== -->
   <url>
-    <loc>https://axeonsoft.com/landing-page</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://axeonsoft.com/en/about-us</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/landing-page" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/landing-page" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/landing-page" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/about-us" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/about-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/about-us" />
+  </url>
+  <url>
+    <loc>https://axeonsoft.com/id/about-us</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/about-us" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/about-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/about-us" />
   </url>
 
-  <!-- Catbox Studio Games Showcase -->
+  <!-- ==================== CONTACT ==================== -->
   <url>
-    <loc>https://axeonsoft.com/games</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://axeonsoft.com/en/contact</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/games" />
-    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/games" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/games" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/contact" />
   </url>
+  <url>
+    <loc>https://axeonsoft.com/id/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/contact" />
+  </url>
+
+  <!-- ==================== LANDING PAGE ==================== -->
+  <url>
+    <loc>https://axeonsoft.com/en/landing-page</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/landing-page" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/landing-page" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/landing-page" />
+  </url>
+  <url>
+    <loc>https://axeonsoft.com/id/landing-page</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/landing-page" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/landing-page" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/landing-page" />
+  </url>
+
+  <!-- ==================== CATBOX STUDIO GAMES ==================== -->
+  <url>
+    <loc>https://axeonsoft.com/en/games</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/games" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/games" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/cyber-meow-runner.jpg</image:loc>
+      <image:title>Catbox Studio - Cyber Meow Runner HTML5 Web Game</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/speedy-galactic-racer.jpg</image:loc>
+      <image:title>Catbox Studio - Speedy Galactic Racer HTML5 Web Game</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/pixel-dungeon-quest.jpg</image:loc>
+      <image:title>Catbox Studio - Pixel Dungeon Quest HTML5 Web Game</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://axeonsoft.com/id/games</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axeonsoft.com/en/games" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://axeonsoft.com/id/games" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en/games" />
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/cyber-meow-runner.jpg</image:loc>
+      <image:title>Catbox Studio - Game Web HTML5 Cyber Meow Runner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/speedy-galactic-racer.jpg</image:loc>
+      <image:title>Catbox Studio - Game Web HTML5 Speedy Galactic Racer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://axeonsoft.com/images/pixel-dungeon-quest.jpg</image:loc>
+      <image:title>Catbox Studio - Game Web HTML5 Pixel Dungeon Quest</image:title>
+    </image:image>
+  </url>
+
 </urlset>

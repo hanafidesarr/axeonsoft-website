@@ -16,7 +16,16 @@ export default function SEO({
   lang = 'en'
 }) {
   const siteUrl = 'https://axeonsoft.com';
-  const fullCanonical = `${siteUrl}${canonicalPath}`;
+  // Strip existing language slug or leading/trailing slashes to get pure relative path
+  const purePath = (canonicalPath || '')
+    .trim()
+    .replace(/^\/(en|id)(\/|$)/, '')
+    .replace(/^\/+|\/+$/g, '');
+  const pathSuffix = purePath ? `/${purePath}` : '';
+
+  const fullCanonical = `${siteUrl}/${lang}${pathSuffix}`;
+  const enUrl = `${siteUrl}/en${pathSuffix}`;
+  const idUrl = `${siteUrl}/id${pathSuffix}`;
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
   useEffect(() => {
@@ -24,7 +33,7 @@ export default function SEO({
     const formattedTitle = title ? (title.includes('Axeonsoft') ? title : `${title} | Axeonsoft`) : 'Axeonsoft - Digital Solutions Partner for Growing Businesses';
     document.title = formattedTitle;
 
-    // 2. Set HTML lang
+    // 2. Set HTML lang attribute
     document.documentElement.lang = lang;
 
     // Helper to create or update meta tag
@@ -59,13 +68,13 @@ export default function SEO({
     setMeta('name', 'title', formattedTitle);
     setMeta('name', 'description', description);
     setMeta('name', 'keywords', keywords);
-    setMeta('name', 'robots', 'index, follow');
+    setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
-    // 4. Canonical & Multi-Language Hreflang
+    // 4. Canonical & Multi-Language Hreflang (Google Search Central compliant)
     setLink('canonical', fullCanonical);
-    setLink('alternate', fullCanonical, 'en');
-    setLink('alternate', fullCanonical, 'id');
-    setLink('alternate', fullCanonical, 'x-default');
+    setLink('alternate', enUrl, 'en');
+    setLink('alternate', idUrl, 'id');
+    setLink('alternate', enUrl, 'x-default');
 
     // 5. Open Graph / Facebook
     setMeta('property', 'og:type', ogType);
@@ -93,11 +102,15 @@ export default function SEO({
         scriptEl.setAttribute('id', 'seo-schema');
         document.head.appendChild(scriptEl);
       }
-      scriptEl.textContent = JSON.stringify(schema);
+      const schemaWithLang = {
+        ...schema,
+        inLanguage: lang === 'id' ? 'id-ID' : 'en-US'
+      };
+      scriptEl.textContent = JSON.stringify(schemaWithLang);
     } else if (scriptEl) {
       scriptEl.remove();
     }
-  }, [title, description, keywords, canonicalPath, fullCanonical, fullOgImage, ogType, schema, lang]);
+  }, [title, description, keywords, canonicalPath, fullCanonical, enUrl, idUrl, fullOgImage, ogType, schema, lang]);
 
   return null;
 }

@@ -15,6 +15,27 @@
     <meta name="author" content="Axeonsoft" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://axeonsoft.com/" />
+    <link rel="alternate" hreflang="en" href="https://axeonsoft.com/en" />
+    <link rel="alternate" hreflang="id" href="https://axeonsoft.com/id" />
+    <link rel="alternate" hreflang="x-default" href="https://axeonsoft.com/en" />
+
+    <!-- Instant client-side redirect for root path based on user preference or geo/locale -->
+    <script>
+      (function() {
+        if (location.pathname === '/' || location.pathname === '') {
+          try {
+            var saved = localStorage.getItem('axeon_lang');
+            if (saved === 'id' || saved === 'en') {
+              location.replace('/' + saved);
+              return;
+            }
+            var tz = (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : '';
+            var isId = /Asia\/(Jakarta|Pontianak|Makassar|Jayapura|Ujung_Pandang)/i.test(tz) || (navigator.language && navigator.language.toLowerCase().startsWith('id'));
+            location.replace(isId ? '/id' : '/en');
+          } catch(e) {}
+        }
+      })();
+    </script>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />

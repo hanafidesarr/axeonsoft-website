@@ -240,7 +240,7 @@ export default function HomePage({ t, lang }) {
 
                   <div className="pt-6 border-t border-slate-800/80">
                     <Link
-                      to={item.path}
+                      to={`/${lang}${item.path}`}
                       className="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-slate-800/80 hover:bg-[#fec003] text-white hover:text-slate-950 font-bold text-xs transition-all duration-200 shadow-md group-hover:shadow-lg"
                     >
                       <span>{t.solutionsOverview.learnMore}: {item.title}</span>
@@ -469,7 +469,7 @@ export default function HomePage({ t, lang }) {
 
                 <div className="pt-4 flex items-center justify-between text-xs text-slate-400">
                   <span>{lang === 'en' ? 'Clicking inquire prepares a pre-filled direct inquiry.' : 'Klik tombol tanya untuk membuka konsultasi langsung.'}</span>
-                  <Link to="/solutions/website-catalog" className="text-[#fec003] hover:underline font-bold flex items-center gap-1">
+                  <Link to={`/${lang}/solutions/website-catalog`} className="text-[#fec003] hover:underline font-bold flex items-center gap-1">
                     <span>{lang === 'en' ? 'View Full Website Catalog Solution' : 'Pelajari Solusi Katalog Website'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -563,7 +563,7 @@ export default function HomePage({ t, lang }) {
                 </form>
 
                 <div className="pt-2 text-center">
-                  <Link to="/solutions/online-booking" className="text-xs text-[#fec003] hover:underline font-bold inline-flex items-center gap-1">
+                  <Link to={`/${lang}/solutions/online-booking`} className="text-xs text-[#fec003] hover:underline font-bold inline-flex items-center gap-1">
                     <span>{lang === 'en' ? 'Learn more about Online Booking System' : 'Pelajari Sistem Booking Online Selengkapnya'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -583,7 +583,7 @@ export default function HomePage({ t, lang }) {
                       {t.ecommerceSection.demoTitle}
                     </h3>
                   </div>
-                  <Link to="/solutions/ecommerce" className="text-xs text-[#fec003] hover:underline font-bold flex items-center gap-1">
+                  <Link to={`/${lang}/solutions/ecommerce`} className="text-xs text-[#fec003] hover:underline font-bold flex items-center gap-1">
                     <span>{lang === 'en' ? 'Explore Ecommerce Details' : 'Rincian Solusi Ecommerce'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -665,7 +665,7 @@ export default function HomePage({ t, lang }) {
                       {t.socialMediaSection.demoTitle}
                     </h3>
                   </div>
-                  <Link to="/solutions/social-media" className="text-xs text-[#fec003] hover:underline font-bold flex items-center gap-1">
+                  <Link to={`/${lang}/solutions/social-media`} className="text-xs text-[#fec003] hover:underline font-bold flex items-center gap-1">
                     <span>{lang === 'en' ? 'Explore Social Management Details' : 'Rincian Solusi Media Sosial'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -789,7 +789,7 @@ export default function HomePage({ t, lang }) {
                   <span>{t.finalCta.ctaPrimary}</span>
                 </a>
                 <Link
-                  to="/contact"
+                  to={`/${lang}/contact`}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-all"
                 >
                   <span>{t.nav.contact}</span>
